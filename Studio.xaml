@@ -1,0 +1,197 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="StillBlend  ·  Fotoeditor" Width="1150" Height="754" MinWidth="864" MinHeight="602" Background="#121216" Foreground="#F6F5FB" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen" AllowDrop="True" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <SolidColorBrush x:Key="dim" Color="#AAA9B7"/>
+  <SolidColorBrush x:Key="light" Color="#D2BDFF"/>
+  <SolidColorBrush x:Key="hair" Color="#303038"/>
+  <Style TargetType="TextBlock">
+   <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#2C2C34"/><Setter Property="Foreground" Value="#F6F5FB"/>
+   <Setter Property="Padding" Value="13,8"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border Name="Plate" Background="{TemplateBinding Background}" CornerRadius="7" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+      <Grid><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="True"/></Grid>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Plate" Property="BorderBrush" Value="#AE91F2"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Plate" Property="Opacity" Value=".72"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Plate" Property="BorderBrush" Value="White"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Plate" Property="Opacity" Value=".39"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="purple" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#C7ABFF"/><Setter Property="Foreground" Value="#211531"/>
+   <Setter Property="Padding" Value="14,11"/>
+  </Style>
+  <Style x:Key="small" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#CCC9D6"/><Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="10,5"/>
+  </Style>
+  <Style x:Key="divider" TargetType="Border"><Setter Property="Background" Value="{StaticResource hair}"/><Setter Property="Height" Value="1"/><Setter Property="Margin" Value="0,19"/></Style>
+  <Style x:Key="caption" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{StaticResource dim}"/></Style>
+  <Style x:Key="section" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style TargetType="Slider">
+   <Setter Property="Height" Value="32"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="Slider">
+     <Grid Background="Transparent">
+      <Track Name="PART_Track">
+       <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="5" CornerRadius="2" Background="#B996FF"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+       <Track.Thumb><Thumb Width="18" Height="25"><Thumb.Template><ControlTemplate TargetType="Thumb"><Grid Background="Transparent"><Ellipse Width="17" Height="17" Fill="#F7F1FF" Stroke="#B795FF" StrokeThickness="2"/></Grid></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+       <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="5" CornerRadius="2" Background="#474750"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+      </Track>
+     </Grid>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="*"/><RowDefinition Height="35"/></Grid.RowDefinitions>
+  <Border Background="#1B1B21" BorderBrush="#303038" BorderThickness="0,0,0,1">
+   <Grid Margin="20,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Grid Width="35" Height="36">
+      <Path Data="M 2,24 L 14,4 L 21,4 L 8,27 Z" Fill="#DECEFF"/>
+      <Path Data="M 11,30 L 24,8 L 30,18 L 23,30 Z" Fill="#B285FF"/>
+      <Path Data="M 26,30 L 32,21 L 35,30 Z" Fill="#E8B6EE"/>
+     </Grid>
+     <TextBlock Text="StillBlend" FontSize="22" FontWeight="SemiBold" Margin="9,0,18,3"/>
+     <Border Width="1" Height="21" Background="#404048"/>
+    </StackPanel>
+    <TextBlock x:Name="Filename" Grid.Column="1" Text="Fotoeditor" TextTrimming="CharacterEllipsis" Foreground="#C1BECB" Margin="17,0" FontSize="13"/>
+    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="Open" ToolTip="Strg + O" Padding="15,8">
+      <StackPanel Orientation="Horizontal"><Path Data="M1,15 L1,3 L7,3 L9,5 L17,5 L17,7 M1,15 L4,8 L20,8 L17,15 Z" Stroke="#F5F2F9" StrokeThickness="1.45" Margin="0,0,9,0" VerticalAlignment="Center" StrokeLineJoin="Round"/><TextBlock Text="Foto öffnen"/></StackPanel>
+     </Button>
+     <Button x:Name="Save" Margin="10,0,0,0" Padding="18,8" Style="{StaticResource purple}" ToolTip="Mix in voller Auflösung speichern · Strg + S">
+      <StackPanel Orientation="Horizontal"><Path Data="M9,1 L9,12 M4,7 L9,12 L14,7 M1,12 L1,16 L17,16 L17,12" Stroke="#211531" StrokeThickness="1.6" StrokeLineJoin="Round" Margin="0,0,9,0" VerticalAlignment="Center"/><TextBlock Text="Exportieren"/></StackPanel>
+     </Button>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="318"/></Grid.ColumnDefinitions>
+   <Grid Background="#101014">
+    <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="*"/><RowDefinition Height="49"/></Grid.RowDefinitions>
+    <Border CornerRadius="9" Padding="3" Background="#1E1E25" VerticalAlignment="Center" HorizontalAlignment="Center">
+     <StackPanel Orientation="Horizontal">
+      <Button x:Name="ViewOriginal" Content="Original" Style="{StaticResource small}" Width="82"/>
+      <Button x:Name="ViewSplit" Content="Vergleich" Style="{StaticResource small}" Width="88" ToolTip="Trennlinie verschieben"/>
+      <Button x:Name="ViewMix" Content="Mix" Style="{StaticResource small}" Width="68"/>
+     </StackPanel>
+    </Border>
+    <Grid Grid.Row="1" Margin="16,0">
+     <Grid x:Name="Viewport" ClipToBounds="True" Background="#101014" Focusable="True">
+      <Canvas>
+       <Image x:Name="After" RenderOptions.BitmapScalingMode="HighQuality"/>
+       <Image x:Name="Before" RenderOptions.BitmapScalingMode="HighQuality"/>
+       <Grid x:Name="Handle" Width="38" Visibility="Collapsed" IsHitTestVisible="False">
+        <Border Background="#F8F5FA" Width="2"/>
+        <Border Width="34" Height="34" Background="#F7F2FE" CornerRadius="17" VerticalAlignment="Center">
+         <Path Data="M6,2 L1,7 L6,12 M13,2 L18,7 L13,12" Stroke="#251C37" StrokeThickness="1.8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+       </Grid>
+      </Canvas>
+     </Grid>
+     <Grid x:Name="Empty" Margin="12,4" Background="#16161C" Cursor="Hand">
+      <Rectangle Stroke="#444251" StrokeDashArray="5,5" RadiusX="12" RadiusY="12"/>
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+       <Canvas Width="116" Height="100" Margin="0,0,0,15">
+        <Rectangle Width="82" Height="65" Canvas.Left="11" Canvas.Top="16" RadiusX="10" RadiusY="10" Fill="#473565" Stroke="#916ECA" StrokeThickness="1.5" RenderTransformOrigin=".5,.5"><Rectangle.RenderTransform><RotateTransform Angle="-13"/></Rectangle.RenderTransform></Rectangle>
+        <Rectangle Width="84" Height="66" Canvas.Left="23" Canvas.Top="24" RadiusX="10" RadiusY="10" Fill="#24202E" Stroke="#C3A6FF" StrokeThickness="2"/>
+        <Ellipse Width="11" Height="11" Canvas.Left="39" Canvas.Top="38" Fill="#EFCCB4"/>
+        <Path Data="M31,76 L49,57 Q52,54 55,57 L65,66 L78,49 Q81,45 84,49 L99,69 L99,79 Q99,82 96,82 L34,82 Q31,82 31,79 Z" Fill="#A988EA"/>
+        <Path Data="M31,76 L49,57 Q52,54 55,57 L82,82 L34,82 Q31,82 31,79 Z" Fill="#D8C6FF"/>
+       </Canvas>
+       <TextBlock Text="Foto hierher ziehen" FontSize="23" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+       <TextBlock Text="PNG, JPEG, TIFF, BMP oder WebP" Foreground="{StaticResource dim}" HorizontalAlignment="Center" Margin="0,7,0,21"/>
+       <Button x:Name="Choose" Content="Foto auswählen" Style="{StaticResource purple}" HorizontalAlignment="Center" Padding="22,10"/>
+      </StackPanel>
+     </Grid>
+     <Border x:Name="Working" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="14" CornerRadius="9" Background="#ED24232C" Padding="17,13">
+      <DockPanel>
+       <Button x:Name="Stop" Content="Abbrechen" DockPanel.Dock="Right" FontSize="12" Background="#41404B" Padding="10,6" Margin="14,0,0,0"/>
+       <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="TaskLabel" Text="Foto wird vorbereitet" FontSize="13" TextTrimming="CharacterEllipsis"/>
+        <ProgressBar Height="3" Margin="0,9,0,0" IsIndeterminate="True" Foreground="#C7ABFF" Background="#484653" BorderThickness="0"/>
+       </StackPanel>
+      </DockPanel>
+     </Border>
+    </Grid>
+    <Grid Grid.Row="2" Margin="18,0">
+     <TextBlock x:Name="Dims" Style="{StaticResource caption}" Text="Originalgröße"/>
+     <StackPanel x:Name="ZoomTools" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+      <Button Style="{StaticResource small}" x:Name="Minus" FontSize="16" Content="−" ToolTip="Verkleinern"/>
+      <TextBlock x:Name="ZoomText" Text="100 %" FontSize="12" Width="55" TextAlignment="Center"/>
+      <Button Style="{StaticResource small}" x:Name="Plus" FontSize="16" Content="+" ToolTip="Vergrößern"/>
+      <Button Style="{StaticResource small}" x:Name="One" Content="1:1" ToolTip="Ein Bildpixel pro Bildschirmpixel"/>
+      <Button Style="{StaticResource small}" x:Name="Fit" Content="Einpassen" ToolTip="Doppelklick"/>
+     </StackPanel>
+    </Grid>
+   </Grid>
+   <Border Grid.Column="1" Background="#1B1B21" BorderBrush="#303038" BorderThickness="1,0,0,0">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="20,21,20,16">
+      <DockPanel>
+       <TextBlock Text="DLSS 5" Style="{StaticResource section}"/>
+       <Button DockPanel.Dock="Right" x:Name="Locate" Style="{StaticResource small}" Padding="7,5" HorizontalAlignment="Right" ToolTip="DLSSVideoPlayer.exe auswählen">
+        <StackPanel Orientation="Horizontal"><Ellipse Name="Light" Width="7" Height="7" Fill="#6BDEB8" Margin="0,1,7,0"/><TextBlock x:Name="PlayerLabel" Text="Player wählen" FontSize="12"/></StackPanel>
+       </Button>
+      </DockPanel>
+      <TextBlock Text="Profil für die Berechnung" Foreground="{StaticResource dim}" Margin="0,17,0,9" FontSize="13"/>
+      <UniformGrid x:Name="Profiles" Columns="2" Rows="2" Margin="-3,-3">
+       <Button x:Name="Standard" Content="Standard" FontSize="13" Tag="standard" Margin="3"/>
+       <Button x:Name="Soft" Content="Sanft" FontSize="13" Tag="gentle" Margin="3"/>
+       <Button x:Name="Detail" Content="Nur Details" FontSize="13" Tag="detail-only" Margin="3"/>
+       <Button x:Name="Strong" Content="Stark" FontSize="13" Tag="strong" Margin="3"/>
+      </UniformGrid>
+      <Button x:Name="Render" Background="#AE8AF9" Foreground="#140C27" Content="DLSS berechnen" Margin="0,14,0,4" Padding="12,10"/>
+      <Button x:Name="Import" Style="{StaticResource small}" Content="Vorhandenes DLSS-Bild laden …" ToolTip="Gleich großes Ergebnis aus dem Player als zweite Ebene laden"/>
+      <Border Style="{StaticResource divider}" Margin="0,14,0,13"/>
+      <Grid>
+       <TextBlock Text="Mix" Style="{StaticResource section}" />
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="Reset" Style="{StaticResource small}" Content="Zurücksetzen" Padding="6,5" FontSize="12" Margin="0,0,9,0" ToolTip="Auf 50 % zurücksetzen"/>
+        <Border Background="#292334" CornerRadius="6" Padding="8,4">
+         <StackPanel Orientation="Horizontal">
+          <TextBox x:Name="MixEntry" BorderThickness="0" Background="Transparent" Foreground="#DBC8FF" CaretBrush="White" MaxLength="3" FontSize="17" FontWeight="SemiBold" VerticalContentAlignment="Center" Width="37" TextAlignment="Right" Text="50"/>
+          <TextBlock Text=" %" Foreground="#DBC8FF" FontSize="15" FontWeight="SemiBold"/>
+         </StackPanel>
+        </Border>
+       </StackPanel>
+      </Grid>
+      <Slider x:Name="Mix" Minimum="0" Maximum="200" Value="50" SmallChange="1" LargeChange="10" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" Margin="0,7,0,0"/>
+      <Grid Margin="0,0,0,12">
+       <TextBlock Text="0 %" Style="{StaticResource caption}"/><TextBlock Text="100 %" Style="{StaticResource caption}" HorizontalAlignment="Center"/>
+       <TextBlock Text="200 %" Style="{StaticResource caption}" HorizontalAlignment="Right"/>
+      </Grid>
+      <UniformGrid Rows="1" Columns="5" x:Name="Quicks" Margin="-2,0">
+       <Button Tag="0" Content="0" Style="{StaticResource small}" Background="#2B2B34" Margin="2" Padding="0,6"/>
+       <Button Tag="50" Content="50" Style="{StaticResource small}" Background="#2B2B34" Margin="2" Padding="0,6"/>
+       <Button Tag="100" Content="100" Style="{StaticResource small}" Background="#2B2B34" Margin="2" Padding="0,6"/>
+       <Button Tag="150" Content="150" Style="{StaticResource small}" Background="#2B2B34" Margin="2" Padding="0,6"/>
+       <Button Tag="200" Content="200" Style="{StaticResource small}" Background="#2B2B34" Margin="2" Padding="0,6"/>
+      </UniformGrid>
+      <TextBlock x:Name="MixInfo" TextWrapping="Wrap" Foreground="#C4BBD6" FontSize="13" Margin="0,11,0,0" LineHeight="19" Text="50 % DLSS und 50 % Original"/>
+      <Border Style="{StaticResource divider}" Margin="0,17,0,14"/>
+      <TextBlock Text="Export" Style="{StaticResource section}" Margin="0,0,0,8"/>
+      <TextBlock x:Name="OutText" Text="PNG oder JPEG in Originalgröße" FontSize="13" Foreground="{StaticResource dim}" TextWrapping="Wrap"/>
+      <TextBlock Text="Die Vergleichslinie bleibt in der Vorschau." Style="{StaticResource caption}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+  <Border Grid.Row="2" BorderBrush="#303038" BorderThickness="0,1,0,0" Background="#19191F" Padding="18,0">
+   <DockPanel>
+    <TextBlock DockPanel.Dock="Right" x:Name="State" Style="{StaticResource caption}" Text="Lokal auf diesem PC" Margin="16,0,0,0"/>
+    <TextBlock x:Name="Message" Style="{StaticResource caption}" TextTrimming="CharacterEllipsis" Text="Öffne ein Foto, um zu beginnen."/>
+   </DockPanel>
+  </Border>
+ </Grid>
+</Window>
